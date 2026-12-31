@@ -1,0 +1,21 @@
+{
+  "title": "Water Break",
+  "story": "A spring flows beside the trail. Divide the water evenly so every traveler gets a fair share.",
+  "xp": 75,
+  "topic": "Types and conversions",
+  "concept": "An `int` holds a whole number. A `float64` can hold a fraction. Dividing two integers discards the fractional part.\n\nConvert both numbers with `float64(value)` before dividing. Converting the result afterwards cannot restore a lost fraction.",
+  "example": "cups := 5\nfmt.Println(float64(cups) / 2)",
+  "output": "2.5",
+  "warmup": {
+    "code": "fmt.Println(float64(7 / 2))",
+    "choices": [
+      "3",
+      "3.5",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Both operands inside the conversion are integers, so 7 / 2 is 3."
+  },
+  "task": "Return the amount of water per traveler as a `float64` in `share`. Keep fractional amounts. There is always at least one traveler.",
+  "starter": "package main\n\nimport \"fmt\"\n\nfunc share(liters, travelers int) float64 {\n\t// Keep the fractional part\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(share(9, 2))\n}\n"
+}

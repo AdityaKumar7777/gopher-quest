@@ -1,0 +1,21 @@
+{
+  "title": "Camp Supplies",
+  "story": "The crew is packing up for the trail. Help the quartermaster count the rations left after breakfast.",
+  "xp": 50,
+  "topic": "Variables and assignment",
+  "concept": "Use `var` to declare a variable with a type. Inside a function, `:=` declares a new variable and infers its type from the value. Change an existing value with `=` or combine arithmetic and assignment with `+=` or `-=`.\n\nThe starter gives you a function with named inputs. Use `return` to send back the result.",
+  "example": "packs := 4\npacks += 2\nfmt.Println(packs)",
+  "output": "6",
+  "warmup": {
+    "code": "food := 8\nfood -= 3\nfmt.Println(food * 2)",
+    "choices": [
+      "5",
+      "13",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "The subtraction changes food to 5 before multiplication."
+  },
+  "task": "In `rations`, store the total number of rations in a variable. Each pack contains `size` rations. Subtract `eaten` and return the remainder. Assume the crew never eats more than it has.",
+  "starter": "package main\n\nimport \"fmt\"\n\nfunc rations(packs, size, eaten int) int {\n\t// Count the remaining rations\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(rations(3, 6, 4))\n}\n"
+}

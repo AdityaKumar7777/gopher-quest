@@ -1,0 +1,51 @@
+package main
+
+import "testing"
+
+func TestCase1(t *testing.T) {
+	if got, want := signals(0), 0; got != want {
+		t.Errorf("signals(0) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase2(t *testing.T) {
+	if got, want := signals(1), 1; got != want {
+		t.Errorf("signals(1) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase3(t *testing.T) {
+	if got, want := signals(3), 4; got != want {
+		t.Errorf("signals(3) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase4(t *testing.T) {
+	if got, want := signals(5), 5; got != want {
+		t.Errorf("signals(5) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase5(t *testing.T) {
+	if got, want := signals(14), 16; got != want {
+		t.Errorf("signals(14) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase6(t *testing.T) {
+	if got, want := signals(15), 16; got != want {
+		t.Errorf("signals(15) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase7(t *testing.T) {
+	if got, want := signals(30), 32; got != want {
+		t.Errorf("signals(30) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase8(t *testing.T) {
+	if got, want := signals(99), 107; got != want {
+		t.Errorf("signals(99) returned %v, want %v", got, want)
+	}
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Fork in the Trail",
+  "story": "Fog rolls in at the fork. Choose a route that keeps the crew out of danger.",
+  "xp": 75,
+  "topic": "Conditions and booleans",
+  "concept": "Use `if` to run a block when a condition is true. Use `else` for the alternative. Go requires braces and leaves off the parentheses around the condition.\n\nCombine boolean expressions with `&&` (both) or `||` (either). The operator `!` reverses a boolean. A return exits the function immediately.",
+  "example": "light, foggy := 2, false\nif light > 0 && !foggy {\n    fmt.Println(\"Go\")\n}",
+  "output": "Go",
+  "warmup": {
+    "code": "rain := true\nfmt.Println(!rain || 3 > 5)",
+    "choices": [
+      "true",
+      "false",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Neither condition is true, so the OR expression is false."
+  },
+  "task": "Return `\"camp\"` if it is storming. Otherwise return `\"ridge\"` when visibility is at least 50 meters, or `\"valley\"` when it is lower. Storms always take priority.",
+  "starter": "package main\n\nimport \"fmt\"\n\nfunc route(storm bool, visibility int) string {\n\t// Choose the safest route\n\treturn \"\"\n}\n\nfunc main() {\n\tfmt.Println(route(false, 50))\n}\n"
+}

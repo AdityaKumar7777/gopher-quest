@@ -1,0 +1,17 @@
+package main
+
+import "fmt"
+
+func route(storm bool, visibility int) string {
+	if storm {
+		return "camp"
+	}
+	if visibility >= 50 {
+		return "ridge"
+	}
+	return "valley"
+}
+
+func main() {
+	fmt.Println(route(false, 50))
+}

@@ -1,0 +1,21 @@
+package main
+
+import "fmt"
+
+func signals(seconds int) int {
+	total := 0
+	for i := 1; i <= seconds; i++ {
+		if i%5 == 0 {
+			continue
+		}
+		total++
+		if i%3 == 0 {
+			total++
+		}
+	}
+	return total
+}
+
+func main() {
+	fmt.Println(signals(5))
+}

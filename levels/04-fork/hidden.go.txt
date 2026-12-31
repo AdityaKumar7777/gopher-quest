@@ -1,0 +1,33 @@
+package main
+
+import "testing"
+
+func TestCase1(t *testing.T) {
+	if got, want := route(true, 80), "camp"; got != want {
+		t.Errorf("route(true, 80) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase2(t *testing.T) {
+	if got, want := route(true, 0), "camp"; got != want {
+		t.Errorf("route(true, 0) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase3(t *testing.T) {
+	if got, want := route(false, 49), "valley"; got != want {
+		t.Errorf("route(false, 49) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase4(t *testing.T) {
+	if got, want := route(false, 50), "ridge"; got != want {
+		t.Errorf("route(false, 50) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase5(t *testing.T) {
+	if got, want := route(false, 100), "ridge"; got != want {
+		t.Errorf("route(false, 100) returned %v, want %v", got, want)
+	}
+}

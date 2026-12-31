@@ -1,0 +1,25 @@
+package main
+
+import (
+	"os"
+	"testing"
+)
+
+func TestGreeting(t *testing.T) {
+	f, err := os.CreateTemp("", "greeting")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	previous := os.Stdout
+	os.Stdout = f
+	defer func() { os.Stdout = previous }()
+	main()
+	data, err := os.ReadFile(f.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := string(data), "Hello, Gopher!\n"; got != want {
+		t.Errorf("Your program printed %q, want %q", got, want)
+	}
+}

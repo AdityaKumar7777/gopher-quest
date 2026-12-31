@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+# Rootless daemons may silently ignore resource flags. Check actual cgroup v2
+# limits before reading any source, compiling, or starting the test process.
+refuse() {
+    echo "Sandbox limits unavailable. Enable cgroup v2 CPU, memory and PID limits in Docker." >&2
+    exit 125
+}
+cg=/sys/fs/cgroup
+[ "$(id -u)" = 65534 ] || refuse
+[ "$(cat "$cg/memory.max")" = 805306368 ] || refuse
+[ "$(cat "$cg/pids.max")" = 96 ] || refuse
+[ "$(cat "$cg/cpu.max")" = "100000 100000" ] || refuse
+cp -R /opt/cache /tmp/cache
+mkdir /tmp/src
+cd /tmp/src
+tar -xf - --no-same-owner
+case "$1" in
+  run) exec go run main.go ;;
+  test) shift; exec go test -json -vet=off -count=1 -timeout=4s "$@" . ;;
+  *) exit 125 ;;
+esac

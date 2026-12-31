@@ -1,0 +1,11 @@
+package main
+
+import "fmt"
+
+func share(liters, travelers int) float64 {
+	return float64(liters) / float64(travelers)
+}
+
+func main() {
+	fmt.Println(share(9, 2))
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Hello, Gopher!",
+  "story": "You’ve reached your first campsite. Send a greeting to let the other gophers know you’ve arrived.",
+  "xp": 50,
+  "topic": "Your first Go program",
+  "concept": "Every executable Go program starts in the `main` package. The `main()` function is where your code begins to run.\n\nTo print a message, import the `fmt` package and use `fmt.Println()`. It adds a new line after your message.",
+  "example": "fmt.Println(\"Welcome to camp!\")",
+  "output": "Welcome to camp!",
+  "warmup": {
+    "code": "fmt.Println(\"Go\", \"Gopher!\")",
+    "choices": [
+      "GoGopher!",
+      "Go Gopher!",
+      "Go, Gopher!"
+    ],
+    "answer": 1,
+    "explanation": "Println inserts a space between arguments and ends the line."
+  },
+  "task": "Update the call to `fmt.Println()` inside `main()`. Print exactly `Hello, Gopher!` on its own line. Match the capital letters, comma, space and exclamation point.",
+  "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Print your greeting here\n\tfmt.Println()\n}\n"
+}

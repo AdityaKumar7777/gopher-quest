@@ -1,0 +1,27 @@
+package main
+
+import "testing"
+
+func TestCase1(t *testing.T) {
+	if got, want := rations(3, 6, 4), 14; got != want {
+		t.Errorf("rations(3, 6, 4) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase2(t *testing.T) {
+	if got, want := rations(0, 8, 0), 0; got != want {
+		t.Errorf("rations(0, 8, 0) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase3(t *testing.T) {
+	if got, want := rations(7, 2, 14), 0; got != want {
+		t.Errorf("rations(7, 2, 14) returned %v, want %v", got, want)
+	}
+}
+
+func TestCase4(t *testing.T) {
+	if got, want := rations(9, 3, 1), 26; got != want {
+		t.Errorf("rations(9, 3, 1) returned %v, want %v", got, want)
+	}
+}
