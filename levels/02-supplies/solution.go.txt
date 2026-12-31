@@ -1,0 +1,13 @@
+package main
+
+import "fmt"
+
+func rations(packs, size, eaten int) int {
+	left := packs * size
+	left -= eaten
+	return left
+}
+
+func main() {
+	fmt.Println(rations(3, 6, 4))
+}

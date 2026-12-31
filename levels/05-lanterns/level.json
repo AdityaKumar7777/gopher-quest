@@ -1,0 +1,21 @@
+{
+  "title": "Lantern Trail",
+  "story": "Night is falling. Count the fuel needed to light a growing row of trail lanterns.",
+  "xp": 100,
+  "topic": "Counting with for",
+  "concept": "Go uses `for` for loops. The first clause initializes a counter, the second checks whether to continue, and the last runs after each iteration.\n\nDeclare your running total outside the loop. Pay attention to `<` versus `<=` when deciding whether to include the last number.",
+  "example": "sum := 0\nfor i := 1; i <= 3; i++ {\n    sum += i\n}\nfmt.Println(sum)",
+  "output": "6",
+  "warmup": {
+    "code": "n := 0\nfor i := 0; i < 5; i += 2 {\n    n++\n}\nfmt.Println(n)",
+    "choices": [
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "The counter visits 0, 2 and 4. Each visit adds one to n."
+  },
+  "task": "Lanterns are numbered from 1 through `n`. Lantern number i needs i drops of fuel. Use a loop to return the total drops for all lanterns. For zero lanterns return 0.",
+  "starter": "package main\n\nimport \"fmt\"\n\nfunc fuel(n int) int {\n\t// Add the fuel for each lantern\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(fuel(4))\n}\n"
+}

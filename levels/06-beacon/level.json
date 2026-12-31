@@ -1,0 +1,21 @@
+{
+  "title": "The Summit Beacon",
+  "story": "The beacon is dark. Rebuild its signal counter to guide the last travelers home.",
+  "xp": 150,
+  "topic": "Combining loops and conditions",
+  "concept": "Use `%` to get the remainder of integer division. A number divisible by 3 leaves a remainder of zero. Inside a loop, `continue` skips the rest of that iteration.\n\nCombine these tools to count only the values you want. Check exclusions first so a number that matches two rules is handled just once.",
+  "example": "for i := 1; i <= 4; i++ {\n    if i%2 == 0 {\n        continue\n    }\n    fmt.Println(i)\n}",
+  "output": "1\n3",
+  "warmup": {
+    "code": "fmt.Println(12%3 == 0 && 12%4 != 0)",
+    "choices": [
+      "true",
+      "false",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "12 divides evenly by both numbers, so the second condition is false."
+  },
+  "task": "Count signals from second 1 through `seconds`, inclusive. Send two signals on multiples of 3 and one on other seconds. Skip multiples of 5 entirely, even multiples of 15. Return the total. For 5 seconds the answer is 5.",
+  "starter": "package main\n\nimport \"fmt\"\n\nfunc signals(seconds int) int {\n\t// Count signals, skipping silent seconds\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(signals(5))\n}\n"
+}

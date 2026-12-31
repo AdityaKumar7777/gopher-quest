@@ -1,0 +1,32 @@
+name: Gopher Quest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  runner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+      - run: go vet ./...
+      - run: go test -v ./...
+      - run: docker build -t gopher-quest:runner -f sandbox/Dockerfile .
+      - run: QUEST_DOCKER=1 go test -count=1 -timeout=8m -v -run '^TestDocker$' ./...
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: web
+      - name: Play a level through Chrome and Docker
+        run: |
+          go build -o ./gopher-quest .
+          ./gopher-quest -db "$RUNNER_TEMP/quest.db" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:3000/ >/dev/null
+          cd web && npm run smoke
