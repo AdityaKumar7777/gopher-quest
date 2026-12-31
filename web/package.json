@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "smoke": "node smoke.mjs"
+    "smoke": "node smoke.mjs",
+    "build:browser": "tsc --noEmit && vite build --mode browser --base=./ --outDir dist-browser && node browser/build.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",
