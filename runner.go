@@ -113,6 +113,9 @@ func execute(parent context.Context, l level, code, mode string) (result, error)
 		}
 		return result{Output: "Time limit reached. Check that every loop can finish."}, nil
 	}
+	if err != nil && cmd.ProcessState != nil && cmd.ProcessState.ExitCode() == 124 {
+		return result{Output: "Time limit reached. Check that every loop can finish."}, nil
+	}
 	if err != nil && (cmd.ProcessState == nil || cmd.ProcessState.ExitCode() >= 125 || cmd.ProcessState.ExitCode() < 0) {
 		return result{}, fmt.Errorf("docker: %w: %.500s", err, diagnostics.buf.String())
 	}

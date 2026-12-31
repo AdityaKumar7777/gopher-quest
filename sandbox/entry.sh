@@ -11,12 +11,13 @@ cg=/sys/fs/cgroup
 [ "$(cat "$cg/memory.max")" = 805306368 ] || refuse
 [ "$(cat "$cg/pids.max")" = 96 ] || refuse
 [ "$(cat "$cg/cpu.max")" = "100000 100000" ] || refuse
+cd /tmp
 cp -R /opt/cache /tmp/cache
 mkdir /tmp/src
 cd /tmp/src
 tar -xf - --no-same-owner
 case "$1" in
-  run) exec go run main.go ;;
-  test) shift; exec go test -json -vet=off -count=1 -timeout=4s "$@" . ;;
+  run) exec timeout -k 1s 16s go run main.go ;;
+  test) shift; exec timeout -k 1s 16s go test -json -vet=off -count=1 -timeout=4s "$@" . ;;
   *) exit 125 ;;
 esac
