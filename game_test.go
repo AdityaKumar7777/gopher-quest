@@ -157,4 +157,31 @@ func TestDocker(t *testing.T) {
 	if got, err := execute(t.Context(), l, "package main\nfunc main(){for{println(123456789)}}", "run"); err != nil || got.OK || !strings.Contains(got.Output, "64 KiB") {
 		t.Errorf("limit: %+v %v", got, err)
 	}
+	t.Run("isolation", func(t *testing.T) {
+		// Observe the container from a real submission without contacting any host.
+		const probe = `package main
+import ("fmt"; "os")
+func main() {
+  interfaces, err := os.ReadDir("/sys/class/net")
+  if err != nil || len(interfaces) != 1 || interfaces[0].Name() != "lo" { panic("expected only loopback") }
+  if os.Getuid() != 65534 || os.Getgid() != 65534 { panic("unexpected uid or gid") }
+  for name, want := range map[string]string{
+    "cpu.max": "100000 100000\n", "memory.max": "805306368\n", "pids.max": "96\n",
+  } {
+    data, err := os.ReadFile("/sys/fs/cgroup/"+name)
+    if err != nil || string(data) != want { panic(name) }
+  }
+  if _, err := os.Stat("/var/run/docker.sock"); !os.IsNotExist(err) { panic("Docker socket accessible") }
+  fmt.Println("isolated")
+}`
+		if got, err := execute(t.Context(), l, probe, "run"); err != nil || !got.OK || got.Output != "isolated\n" {
+			t.Fatalf("isolation: %+v %v", got, err)
+		}
+	})
+	t.Run("timeout", func(t *testing.T) {
+		got, err := execute(t.Context(), l, "package main\nfunc main(){for{}}", "run")
+		if err != nil || got.OK || !strings.Contains(got.Output, "Time limit") {
+			t.Fatalf("timeout: %+v %v", got, err)
+		}
+	})
 }

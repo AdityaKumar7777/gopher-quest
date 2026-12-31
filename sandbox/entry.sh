@@ -1,5 +1,7 @@
 #!/bin/sh
 set -eu
+# Docker clients can otherwise inject authenticated proxy URLs into submissions.
+unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY FTP_PROXY http_proxy https_proxy all_proxy no_proxy ftp_proxy
 # Rootless daemons may silently ignore resource flags. Check actual cgroup v2
 # limits before reading any source, compiling, or starting the test process.
 refuse() {
