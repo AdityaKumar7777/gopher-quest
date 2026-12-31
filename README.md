@@ -2,7 +2,25 @@
 
 Learn Go by writing programs in a forest camp. Phase 1 has six playable World 1 missions, from a greeting to the summit signal counter. Each mission includes a lesson, a prediction question and a coding task. Retry freely. The first successful test run unlocks the next mission and awards XP.
 
-## Run on your laptop
+## Browser edition
+
+World 1 can run entirely on a static HTTPS site. A current Chrome, Firefox, Edge or Safari browser downloads a WebAssembly Go interpreter once per cache lifetime. No local Go installation or container service is needed to play. Drafts, unlocks and XP stay in local storage for this browser and site. Clearing site data resets them. Progress does not sync to the Docker version.
+
+To build for any static host with Go 1.26 and Node 24, run from the repository root:
+
+```sh
+cd web
+npm ci
+npm run build:browser
+node browser/test.mjs
+python3 -m http.server 3000 --bind 127.0.0.1 --directory dist-browser
+```
+
+Open http://127.0.0.1:3000/ or publish the contents of `web/dist-browser/` to an HTTPS static host. Serve the files intact, including the gzip payload `go.bin` as ordinary binary data. The site needs same-origin workers and WebAssembly. In a second terminal run `npm run smoke --prefix web` from the repo root to test the game in Chrome.
+
+The browser edition checks syntax and types with Go's parser and type checker, then executes the submitted code in Yaegi inside a new Web Worker with 128 MiB maximum WebAssembly linear memory, a five-second deadline and a 64 KiB output cap. Only fmt printing and formatting functions are available. Grading extracts World 1 input/output examples from the same test files used in Docker. Those cases can be inspected on the client. This is a learning tool. Use the separate Docker edition below for the native Go toolchain, go test and SQLite. Browser grading supports World 1's simple assertions and excludes race-enabled levels.
+
+## Run the Docker edition on your laptop
 
 Use macOS, Linux or Ubuntu in WSL2 with Docker Desktop integration. Run all commands in the same environment. Install Git, [Go 1.26.x](https://go.dev/dl/), [Node.js 24 LTS with npm](https://nodejs.org/en/download), and [Docker Desktop or Docker Engine](https://docs.docker.com/get-started/get-docker/) with Linux containers. SQLite is bundled with the Go driver. It requires CGO and a C compiler.
 

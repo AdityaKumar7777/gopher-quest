@@ -30,3 +30,9 @@
 1. Phase 2 adds the world map, boss battles, daily streak and freeze, coins and tiered hints. Define how real attempts unlock solution access.
 2. Phase 3 adds Worlds 2–7 and expands grading to multi-file packages and test-writing exercises.
 3. Phase 4 adds Worlds 8–12, revenge battles and the concurrent URL shortener. Plan daily challenges, cosmetics, badges and formatting/vet stars with the progression systems.
+
+## Browser edition
+
+- Added a separate static build for free hosting after the player chose in-browser execution and local progress. The original Go, SQLite and Docker mode remains the default laptop build.
+- Browser grading uses a Wasm interpreter in an isolated worker and the same World 1 input/output pairs. This edition only supports fmt printing and formatting. The grader ships to the browser and cannot keep test data secret.
+- The WebAssembly test suite passed all six references, rejected every starter, checked run mode and blocked a syscall/js import. CI also exercises the static build in Chrome.

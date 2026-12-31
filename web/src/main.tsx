@@ -37,6 +37,7 @@ import '@fontsource/jersey-10/latin-400.css'
 import './style.css'
 import { draw } from './forest'
 
+const browserMode = import.meta.env.MODE === 'browser'
 const Editor = lazy(() => import('./editor'))
 type Level = {
   id: string
@@ -66,6 +67,7 @@ const classes = ['Learn', 'Warm-up', 'Task']
 const icons = [BookOpen, Zap, CodeXml]
 
 async function api<T>(path: string, code?: string): Promise<T> {
+  if (browserMode) return (await (await import('./browser')).browserApi(path, code)) as T
   const res = await fetch(
     '/api/' + path,
     code === undefined
@@ -318,6 +320,16 @@ function App({ initial }: { initial: Game }) {
     setStatus('Saving…')
     clearTimeout(timer.current)
     const rev = ++revision.current
+    if (browserMode) {
+      void api('levels/' + l.id + '/save', value)
+        .then(() => {
+          if (rev === revision.current) setStatus('Saved')
+        })
+        .catch(() => {
+          if (rev === revision.current) setStatus('Save failed')
+        })
+      return
+    }
     timer.current = window.setTimeout(() => {
       queue.current = queue.current
         .then(() => api<void>('levels/' + l.id + '/save', value))
@@ -337,7 +349,7 @@ function App({ initial }: { initial: Game }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
   useEffect(() => {
-    if (status !== 'Saving…') return
+    if (browserMode || status !== 'Saving…') return
     const flush = () =>
       navigator.sendBeacon(
         '/api/levels/' + l.id + '/save',
@@ -626,7 +638,9 @@ function App({ initial }: { initial: Game }) {
               unlimited.
             </p>
             <p>
-              Your drafts and progress are saved on the server and linked to this browser’s cookie.
+              {browserMode
+                ? 'Your drafts and progress stay in this browser. Clearing site data erases them. Go runs locally in a WebAssembly sandbox with fmt printing and formatting functions for World 1.'
+                : 'Your drafts and progress are saved on the server and linked to this browser’s cookie.'}
             </p>
           </div>
         </Modal>
